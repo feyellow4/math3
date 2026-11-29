@@ -3,446 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>관계로 보는 수학 — 3학년 수리력 놀이터</title>
+<title>3학년 1반 수학 교실</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-/* 3학년 학생용: 큰 글씨·큰 버튼·짧은 문장·읽어 주기·즉시 피드백·별 보상
-   흐름: 활동 고르기 → 직접 만져 보며 관계 찾기 → 문제 3개 → "왜 그럴까?" 1개 → 별 받기 */
+/* 홈 화면: 들어갈 곳을 큰 카드로 고르기. 새 콘텐츠가 생기면 .grid 안에 카드(a.go)를 하나 더 넣으면 됩니다. */
 :root{--bg:#fff8ec;--ink:#2b2b3a;--mut:#6b6b80;--line:#eadfca;
---A:#ff7a59;--B:#3fa7f5;--C:#9b6bff;--D:#22b067;--ok:#1fa856;--no:#ff9f1c;--y:#ffc83d;--c:#ff7a59}
+--A:#ff7a59;--B:#3fa7f5;--C:#9b6bff;--D:#22b067;--y:#ffc83d}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:20px/1.55 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent}
 .jua{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-button:focus-visible{outline:4px solid #1d6fe0;outline-offset:3px}
-button:disabled{cursor:default}
-#app{max-width:980px;margin:0 auto;padding:16px 16px 48px}
-.top{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
-.back{background:#fff;border:3px solid var(--line);border-radius:999px;padding:6px 18px;min-height:54px;font-weight:800}
-.top .t{flex:1;font-size:26px;min-width:8em}
-.total{background:#fff;border-radius:999px;padding:8px 16px;border:3px solid var(--line);font-weight:800}
-.total b{color:#e0a400}
-.card{background:#fff;border-radius:26px;padding:clamp(16px,3vw,26px);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);margin-bottom:16px}
-/* 처음 화면 */
-.hero{display:flex;gap:16px;align-items:center}
-.hero svg{flex:none;width:clamp(90px,16vw,130px);height:auto}
+#app{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+.hero{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+.hero svg{flex:none;width:clamp(84px,15vw,120px);height:auto}
 h1{font-size:clamp(36px,6.4vw,56px);margin:0;line-height:1.12}
 .lead{margin:6px 0 0;font-size:21px;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.act{text-align:left;background:#fff;border:4px solid var(--c);border-radius:26px;padding:18px;box-shadow:0 7px 0 var(--c);display:flex;flex-direction:column;gap:6px;min-height:210px;transition:transform .08s}
-.act:active{transform:translateY(5px);box-shadow:0 2px 0 var(--c)}
-.ico{width:68px;height:68px;border-radius:20px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:30px}
-.act .nm{font-size:27px;line-height:1.2}
-.act .qq{color:var(--mut);font-size:18px;flex:1}
-.stars{color:var(--y);font-size:28px;letter-spacing:2px;line-height:1}
-.stars .off{color:#e8dfcd}
-.foot{font-size:15px;color:var(--mut);text-align:center;margin-top:22px}
-/* 말풍선 도우미 */
-.buddy{display:flex;gap:10px;align-items:flex-end;margin:4px 0 14px}
-.buddy svg{flex:none;width:62px;height:62px}
-.bub{position:relative;background:#fff;border:3px solid var(--line);border-radius:20px;padding:10px 16px;font-size:19px}
-.bub::before{content:"";position:absolute;left:-12px;bottom:14px;border:8px solid transparent;border-right-color:var(--line)}
-/* 공통 */
-.qrow{display:flex;gap:12px;align-items:flex-start}
-.q{font-size:clamp(24px,3.6vw,32px);font-weight:800;line-height:1.4;margin:0;flex:1}
-.spk{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;border:3px solid var(--c);font-size:26px;line-height:1}
-.big{display:block;width:100%;min-height:68px;border-radius:22px;background:var(--c);color:#fff;font-size:25px;font-weight:800;box-shadow:0 6px 0 rgba(0,0,0,.2);margin-top:16px}
-.big:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
-.big.ghost{background:#fff;color:var(--c);border:3px solid var(--c);box-shadow:0 6px 0 var(--line)}
-.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:14px 0}
-.stepper{display:flex;align-items:center;gap:8px;background:#fff8ef;border:2px solid var(--line);padding:6px 10px;border-radius:20px}
-.stepper b{font-size:18px;color:var(--mut);font-weight:700;margin-right:2px}
-.stepper span{min-width:2.2em;text-align:center;font-weight:800;font-size:26px}
-.pill{border:3px solid var(--c);background:#fff;border-radius:16px;min-height:54px;min-width:54px;font-size:26px;font-weight:800;color:var(--c)}
-.tog{border:3px solid var(--c);background:#fff;color:var(--c);border-radius:16px;min-height:54px;padding:0 16px;font-size:19px;font-weight:800}
-.tog.on{background:var(--c);color:#fff}
-.key{background:#fff3d6;border-left:10px solid var(--y);border-radius:18px;padding:14px 18px;margin-top:16px;font-size:21px;line-height:1.7}
-.key b{font-size:23px}
-.eqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
-.eq{font-size:30px;font-weight:800;text-align:center;padding:10px 8px;border-radius:18px;background:#fbfaf7;border:3px solid var(--line);transition:border-color .2s,background .2s}
-.eq.hl{border-color:var(--c);background:#fff}
-.eq small{display:block;font-size:16px;color:var(--mut);font-weight:400;line-height:1.4}
-.na{color:var(--A)}.nb{color:var(--B)}
-.sent{text-align:center;font-size:23px;font-weight:700;margin:8px 0 0;min-height:1.6em}
-/* 덧셈·뺄셈 */
-.cubes{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:10px auto;max-width:640px}
-.cube{width:38px;height:38px;border-radius:9px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.15)}
-.pa{background:var(--A);color:#fff}.pb{background:var(--B);color:#fff}
-.bm{margin:16px auto 6px;max-width:640px}
-.bm .row{display:flex;align-items:center;gap:10px}
-.bm .row+.row{margin-top:8px}
-.bm .lab{flex:none;width:3.2em;font-size:17px;color:var(--mut);text-align:right}
-.bm .bars{flex:1;display:flex;gap:5px}
-.bm .bars div{height:60px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:27px;min-width:64px}
-.bm .wh{flex:1;background:#ece8ff;border:3px solid #6b5bd6;color:#3f328f}
-.miss{background:repeating-linear-gradient(45deg,#fff 0 9px,#f1f1f1 9px 18px)!important;color:var(--ink)!important;border:3px dashed #8a8a99!important}
-.box{display:inline-block;min-width:1.6em;height:1.25em;border:3px solid currentColor;border-radius:8px;vertical-align:-.15em}
-/* 곱셈·나눗셈 */
-.arrwrap{display:flex;justify-content:center;margin:10px 0;overflow-x:auto}
-.arr{display:inline-flex;gap:8px;padding:6px}
-.arr.rows{flex-direction:column}
-.arr .g{display:flex;gap:7px;padding:7px;border-radius:16px;border:3px solid transparent}
-.arr.cols .g{flex-direction:column}
-.arr.show .g{border-color:var(--B);background:rgba(63,167,245,.09)}
-.dot{width:30px;height:30px;border-radius:50%;background:var(--B);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
-/* 분수 */
-.fbar{display:flex;height:76px;border:4px solid #3a3a48;border-radius:14px;overflow:hidden;max-width:640px;margin:12px auto;background:#fff}
-.fbar .cell{flex:1;border-right:4px solid #3a3a48;background:#fff;transition:background .15s}
-.fbar .cell:last-child{border-right:0}
-.fbar .cell.on{background:var(--C)}
-.fbar.mini{height:40px;border-width:3px;margin:0}
-.fbar.mini .cell{border-right-width:3px}
-.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-weight:800}
-.fr b{border-bottom:.09em solid currentColor;padding:0 .2em}
-.fr i{font-style:normal;padding:0 .2em}
-.bigfr{font-size:58px;color:var(--C);text-align:center;margin:4px 0}
-.ladder{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;max-width:640px;margin:12px auto 0;font-size:24px}
-.bad{position:relative}
-.bad::after{content:"✗";position:absolute;right:-6px;top:-30px;font-size:44px;color:#e5484d;font-weight:800}
-/* 10배 */
-.tenp{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:10px}
-.panel{background:#f2fbf6;border:3px solid #cdeedb;border-radius:20px;padding:12px;text-align:center;min-height:180px}
-.panel h4{margin:0 0 6px;font-size:24px}
-.prow{display:flex;gap:4px;justify-content:center;margin:5px 0;flex-wrap:wrap}
-.one{width:16px;height:16px;background:var(--D);border-radius:4px}
-.rod{width:14px;height:62px;border-radius:4px;background:var(--D) repeating-linear-gradient(to bottom,transparent 0 5px,rgba(255,255,255,.55) 5px 6.2px)}
-.arrow{font-size:22px;font-weight:800;color:var(--D);text-align:center;line-height:1.2}
-.arrow span{display:block;font-size:40px}
-@media (max-width:620px){.tenp{grid-template-columns:1fr}.arrow span{transform:rotate(90deg)}}
-/* 문제 */
-.prog{display:flex;gap:10px;justify-content:center;align-items:center;margin-bottom:12px;font-weight:800;color:var(--mut)}
-.prog i{width:16px;height:16px;border-radius:50%;background:#e8dfcd}
-.prog i.done{background:var(--c)}
-.prog i.cur{background:#fff;outline:4px solid var(--c);outline-offset:1px}
-.prog .lbl{margin-left:8px;font-size:19px}
-.disp{max-width:340px;margin:14px auto 0;min-height:76px;border:4px solid var(--c);border-radius:20px;background:#fff;font-size:44px;font-weight:800;text-align:center;line-height:68px;letter-spacing:2px}
-.disp:empty::before{content:"?";color:#c9c2b3}
-.np{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:12px auto 0}
-.np button{min-height:66px;border-radius:18px;background:#fff;border:3px solid var(--line);font-size:30px;font-weight:800;box-shadow:0 4px 0 var(--line)}
-.np button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-.np .del{font-size:20px}
-.np .ok{background:var(--c);color:#fff;border-color:var(--c);font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
-.chs{display:grid;gap:12px;margin-top:16px}
-.chs.two{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
-.ch{background:#fff;border:3px solid var(--line);border-radius:20px;padding:14px 18px;min-height:68px;font-size:22px;font-weight:700;text-align:left;box-shadow:0 4px 0 var(--line);display:flex;gap:12px;align-items:center}
-.ch .mk{flex:none;width:40px;height:40px;border-radius:50%;background:#f3eee3;display:grid;place-items:center;font-weight:800;color:var(--mut)}
-.chs.two .ch{justify-content:center;font-size:40px;min-height:120px}
-.chs.two .ch .mk{display:none}
-.ch.okc{border-color:var(--ok);background:#e8faef}
-.ch.okc .mk{background:var(--ok);color:#fff}
-.ch.noc{border-color:#f3b0a8;background:#fff3f1;opacity:.65}
-.fbk{margin-top:16px;border-radius:20px;padding:14px 18px;font-size:21px;line-height:1.7;display:none}
-.fbk.ok{display:block;background:#e8faef;border:3px solid var(--ok)}
-.fbk.no{display:block;background:#fff6e6;border:3px solid var(--no)}
-.fbk b.h{font-size:24px}
-.shake{animation:shake .4s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.pop{animation:pop .35s}
-@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
-/* 결과 */
-.res{text-align:center}
-.res .stars{font-size:72px;letter-spacing:8px;margin:10px 0}
-.res .stars span{display:inline-block;animation:pop .5s backwards}
-.res .stars span:nth-child(2){animation-delay:.2s}.res .stars span:nth-child(3){animation-delay:.4s}
-.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.conf{position:fixed;width:12px;height:12px;border-radius:3px;pointer-events:none;z-index:99;animation:fly .9s ease-out forwards}
-@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.go{--c:var(--A);display:flex;flex-direction:column;gap:8px;min-height:220px;padding:20px;
+  background:#fff;border:4px solid var(--c);border-radius:26px;box-shadow:0 7px 0 var(--c);
+  color:inherit;text-decoration:none;transition:transform .08s;touch-action:manipulation}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--c)}
+.go:focus-visible{outline:4px solid #1d6fe0;outline-offset:4px}
+.ico{width:72px;height:72px;border-radius:20px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:800}
+.nm{font-size:30px;line-height:1.2}
+.ds{color:var(--mut);font-size:19px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:16px;font-weight:700;padding:2px 10px;border-radius:999px;background:#fbf5ea;border:2px solid var(--line)}
+.btn{align-self:flex-start;min-height:54px;padding:0 22px;border-radius:999px;background:var(--c);color:#fff;font-size:22px;font-weight:800;display:inline-flex;align-items:center}
+.foot{font-size:15px;color:var(--mut);text-align:center;margin-top:28px}
 </style>
 </head>
 <body>
-<main id="app"></main>
-<script>
-{
-/* ---------- 도구 ---------- */
-const app=document.getElementById('app');
-const h=(tag,attrs,...kids)=>{const e=document.createElement(tag);attrs=attrs||{};for(const k in attrs){const v=attrs[k];if(v==null)continue;if(k==='class')e.className=v;else if(k==='style')e.style.cssText=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e[k]=v;else e.setAttribute(k,v)}kids.flat().forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(String(c)))});return e};
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const frac=(n,d)=>`<span class="fr"><b>${n}</b><i>${d}</i></span>`;
-const BOX='<span class="box"></span>';
-const ro=n=>[3,6,0].includes(n%10)?'으로':'로';   // 3으로, 4로 …
+<main id="app">
+  <header class="hero">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="54" fill="#ffc83d"/>
+      <circle cx="42" cy="52" r="7" fill="#2b2b3a"/>
+      <circle cx="78" cy="52" r="7" fill="#2b2b3a"/>
+      <path d="M38 74 q22 20 44 0" stroke="#2b2b3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1 class="jua">3학년 1반 수학 교실</h1>
+      <p class="lead">오늘은 어디로 갈까요? 카드를 눌러 보세요.</p>
+    </div>
+  </header>
 
-let STARS={};try{STARS=JSON.parse(localStorage.getItem('rel3-stars')||'{}')||{}}catch(_){STARS={}}
-const saveStars=()=>{try{localStorage.setItem('rel3-stars',JSON.stringify(STARS))}catch(_){}};
+  <nav class="grid" aria-label="콘텐츠 고르기">
+    <a class="go" href="suriryeok.html" style="--c:var(--B)">
+      <div class="ico">+×</div>
+      <div class="nm jua">수리력 놀이터</div>
+      <div class="ds">직접 만져 보며 수 사이의 관계를 찾아요.</div>
+      <div class="tags"><span>수 가족</span><span>곱셈과 나눗셈</span><span>분수 조각</span><span>10배의 비밀</span></div>
+      <span class="btn">들어가기 →</span>
+    </a>
+    <a class="go" href="hello.html" style="--c:var(--A)">
+      <div class="ico">📮</div>
+      <div class="nm jua">우리 반 인사</div>
+      <div class="ds">3학년 1반 친구들에게 인사해요.</div>
+      <span class="btn">들어가기 →</span>
+    </a>
+  </nav>
 
-/* 읽어 주기 */
-const say=t=>{try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
-  const s=String(t).replace(/(\d+)\/(\d+)/g,'$2분의 $1').replace(/×/g,' 곱하기 ').replace(/÷/g,' 나누기 ').replace(/□/g,' 네모 ').replace(/−/g,' 빼기 ').replace(/\+/g,' 더하기 ').replace(/=/g,' 는 ').replace(/\?/g,' 물음표 ');
-  const u=new SpeechSynthesisUtterance(s);u.lang='ko-KR';u.rate=.92;speechSynthesis.speak(u)}catch(_){}};
-const spk=(t,c)=>h('button',{class:'spk',type:'button','aria-label':'소리로 읽어 주기',onclick:()=>say(t)},'🔊');
-
-/* 소리 */
-let ac=null;
-const tone=fs=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;fs.forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22);t+=.11})}catch(_){}};
-const good=()=>tone([660,880,1175]),bad=()=>tone([330,262]),tap=()=>tone([520]);
-
-const burst=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#ff7a59','#3fa7f5','#9b6bff','#22b067','#ffc83d'],x=innerWidth/2,y=innerHeight*.45;
-  for(let i=0;i<22;i++){const a=Math.random()*Math.PI*2,d=120+Math.random()*180;const s=h('span',{class:'conf',style:`left:${x}px;top:${y}px;background:${cols[i%5]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px`});document.body.append(s);setTimeout(()=>s.remove(),1000)}};
-
-/* 도우미 캐릭터 '생각이' (직접 만든 그림) */
-const buddySVG=(mood)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="66" r="46" fill="#ffd45a" stroke="#e0a400" stroke-width="4"/><path d="M48 18 Q60 2 72 18" fill="none" stroke="#e0a400" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="14" r="7" fill="#fff3b0" stroke="#e0a400" stroke-width="3"/><circle cx="44" cy="60" r="7" fill="#2b2b3a"/><circle cx="76" cy="60" r="7" fill="#2b2b3a"/><circle cx="46" cy="57" r="2.4" fill="#fff"/><circle cx="78" cy="57" r="2.4" fill="#fff"/><circle cx="34" cy="76" r="7" fill="#ffab7a" opacity=".7"/><circle cx="86" cy="76" r="7" fill="#ffab7a" opacity=".7"/>${mood==='think'?'<path d="M50 84 H70" stroke="#2b2b3a" stroke-width="5" stroke-linecap="round"/>':'<path d="M44 80 Q60 96 76 80" fill="none" stroke="#2b2b3a" stroke-width="5" stroke-linecap="round"/>'}</svg>`;
-const buddy=(msg,mood)=>h('div',{class:'buddy'},h('span',{html:buddySVG(mood)}),h('div',{class:'bub',html:msg}));
-
-/* 공통 부품 */
-const stepper=(label,get,set)=>{const v=h('span');const el=h('div',{class:'stepper'},h('b',{},label),
-  h('button',{class:'pill',type:'button','aria-label':label+' 줄이기',onclick:()=>{tap();set(get()-1)}},'−'),v,
-  h('button',{class:'pill',type:'button','aria-label':label+' 늘리기',onclick:()=>{tap();set(get()+1)}},'+'));
-  return {el,upd:()=>{v.textContent=get()}}};
-const eqCard=(html,small,hl)=>`<div class="eq${hl?' hl':''}">${html}<small>${small||''}</small></div>`;
-
-/* 막대 모형: 전체와 부분 */
-const barModel=(el,w,a,b,miss)=>{
-  const cell=(cls,val,flex,m)=>h('div',{class:cls+(m?' miss':''),style:flex?`flex:${flex}`:null},m?'?':String(val));
-  el.append(h('div',{class:'bm'},
-    h('div',{class:'row'},h('span',{class:'lab'},'전체'),h('div',{class:'bars'},cell('wh',w,null,miss==='w'))),
-    h('div',{class:'row'},h('span',{class:'lab'},'부분'),h('div',{class:'bars'},cell('pa',a,a,miss==='a'),cell('pb',b,b,miss==='b')))))};
-
-/* 점 배열 */
-const array=(el,r,c,mode)=>{const a=h('div',{class:'arr '+(mode==='cols'?'cols show':mode==='rows'?'rows show':'rows')});
-  const G=mode==='cols'?c:r,N=mode==='cols'?r:c;
-  for(let i=0;i<G;i++){const g=h('div',{class:'g'});for(let j=0;j<N;j++)g.append(h('span',{class:'dot'}));a.append(g)}
-  el.append(h('div',{class:'arrwrap'},a))};
-
-/* 분수 막대 */
-const fracBar=(el,n,k,opt)=>{opt=opt||{};const bar=h('div',{class:'fbar'+(opt.mini?' mini':'')});const cells=[];
-  for(let i=0;i<n;i++){const c=h(opt.paint?'button':'div',{class:'cell'+(i<k?' on':''),type:opt.paint?'button':null,'aria-label':opt.paint?`${i+1}번째 조각`:null});
-    if(opt.paint)c.onclick=()=>{if(opt.locked&&opt.locked())return;tap();c.classList.toggle('on');opt.paint(cells.filter(x=>x.classList.contains('on')).length)};
-    cells.push(c);bar.append(c)}
-  if(opt.flex)opt.flex.forEach((f,i)=>{if(cells[i])cells[i].style.flex=f});
-  el.append(bar);return {bar,cells,count:()=>cells.filter(x=>x.classList.contains('on')).length}};
-
-/* ---------- 활동 4가지 ---------- */
-const ACTS=[
-/* 1. 덧셈과 뺄셈은 한 가족 */
-{id:'add',name:'수 가족',ico:'+−',col:'var(--A)',
- q:'덧셈과 뺄셈은 어떤 사이일까?',
- big:'덧셈식 하나로 뺄셈식도 만들 수 있을까?',
- tip:'블록을 눌러 <b class="na">주황</b>과 <b class="nb">파랑</b>으로 나눠 보세요. 식 4개가 어떻게 바뀌나요?',
- key:'<b>부분 + 부분 = 전체</b><br><b>전체 − 부분 = 다른 부분</b><br>덧셈식 하나를 알면 뺄셈식 2개를 바로 만들 수 있어요!',
- explore(el){let w=12,a=5;
-  const cubes=h('div',{class:'cubes'}),bm=h('div'),eqs=h('div',{class:'eqs'});
-  const ws=stepper('전체',()=>w,v=>{w=Math.max(4,Math.min(20,v));draw()}),as=stepper('주황',()=>a,v=>{a=v;draw()});
-  const draw=()=>{a=Math.max(1,Math.min(w-1,a));const b=w-a;cubes.innerHTML='';
-    for(let i=0;i<w;i++)cubes.append(h('button',{class:'cube '+(i<a?'pa':'pb'),type:'button','aria-label':`${i+1}번째 블록까지 주황`,onclick:()=>{tap();a=Math.min(w-1,i+1);draw()}}));
-    bm.innerHTML='';barModel(bm,w,a,b);
-    const A=`<span class="na">${a}</span>`,B=`<span class="nb">${b}</span>`;
-    eqs.innerHTML=eqCard(`${A} + ${B} = ${w}`,'부분 + 부분 = 전체')+eqCard(`${B} + ${A} = ${w}`,'더하는 순서를 바꿔도 같아요')+eqCard(`${w} − ${A} = ${B}`,'전체 − 주황 = 파랑')+eqCard(`${w} − ${B} = ${A}`,'전체 − 파랑 = 주황');
-    ws.upd();as.upd()};
-  el.append(h('div',{class:'ctl'},ws.el,as.el),cubes,bm,eqs);draw()},
- make(){const qs=[];
-  {const a=R(120,380),b=R(110,390);
-   qs.push({type:'num',text:'막대 그림을 보고, 전체는 얼마인지 구해 보세요.',vis:el=>barModel(el,a+b,a,b,'w'),answer:a+b,
-    hint:`부분 두 개를 합하면 전체예요. <b>${a} + ${b}</b>를 계산해 보세요.`,explain:`부분 ${a}와 ${b}를 더하면 전체가 돼요.<br><b>${a} + ${b} = ${a+b}</b>`})}
-  {const a=R(130,420),b=R(110,380),w=a+b;
-   qs.push({type:'num',text:'막대 그림에서 ? 에 알맞은 수는 얼마일까요?',vis:el=>barModel(el,w,a,b,'b'),answer:b,
-    hint:`전체 ${w}에서 아는 부분 ${a}를 빼 보세요. <b>${w} − ${a} = ?</b>`,explain:`전체 − 부분 = 다른 부분!<br><b>${w} − ${a} = ${b}</b> · 확인: ${a} + ${b} = ${w}`})}
-  {const x=R(140,460),k=R(120,380),w=x+k;
-   qs.push({type:'num',text:`□ + ${k} = ${w} 에서 □는 얼마일까요?`,html:`${BOX} + ${k} = ${w} 에서<br>${BOX} 는 얼마일까요?`,vis:el=>barModel(el,w,x,k,'a'),answer:x,
-    hint:`막대를 보면 ${BOX}와 ${k}는 부분, ${w}는 전체예요. 전체에서 아는 부분을 빼면 돼요.`,explain:`${BOX} + ${k} = ${w} 는 <b>${w} − ${k} = ${BOX}</b> 와 같은 가족이에요.<br>${w} − ${k} = ${x}`})}
-  {const x=R(25,60),k=R(15,45),t=x+k;
-   qs.push({type:'choice',why:true,text:`□ + ${k} = ${t} 에서 □를 구하는 식으로 알맞은 것은 무엇일까요?`,html:`${BOX} + ${k} = ${t} 에서 ${BOX}를 구하는 식으로 알맞은 것은?`,
-    choices:[{html:`${t} − ${k}`,ok:true},{html:`${t} + ${k}`},{html:`${k} + ${t}`}],
-    hint:`${BOX}와 ${k} 중 어느 것이 부분이고, 어느 것이 전체일까요? 막대 그림을 떠올려 보세요.`,
-    explain:`${BOX}와 ${k}는 부분, ${t}는 전체예요. 전체에서 아는 부분을 빼면 모르는 부분이 나와요.<br><b>${t} − ${k} = ${x}</b>`})}
-  return qs}},
-
-/* 2. 곱셈과 나눗셈 */
-{id:'mul',name:'곱셈과 나눗셈',ico:'×÷',col:'var(--B)',
- q:'나눗셈을 곱셈으로 풀 수 있을까?',
- big:'점 12개를 3줄로 똑같이 나누면 한 줄에 몇 개일까?',
- tip:'줄 수와 한 줄의 점 수를 바꿔 보세요. <b>묶는 방법</b>을 바꾸면 어떤 나눗셈식이 보이나요?',
- key:'<b>3 × 4 = 12</b> 를 알면<br><b>12 ÷ 3 = 4</b>, <b>12 ÷ 4 = 3</b> 도 알 수 있어요.<br>나눗셈이 어려우면 <b>곱셈을 떠올려요!</b>',
- explore(el){let r=3,c=4,mode='rows';
-  const wrap=h('div'),eqs=h('div',{class:'eqs'}),sent=h('p',{class:'sent'});
-  const rs=stepper('줄',()=>r,v=>{r=Math.max(1,Math.min(6,v));draw()}),cs=stepper('한 줄에',()=>c,v=>{c=Math.max(1,Math.min(9,v));draw()});
-  const tR=h('button',{class:'tog',type:'button',onclick:()=>{tap();mode='rows';draw()}},'가로줄로 묶기'),tC=h('button',{class:'tog',type:'button',onclick:()=>{tap();mode='cols';draw()}},'세로줄로 묶기');
-  const draw=()=>{const n=r*c;wrap.innerHTML='';array(wrap,r,c,mode);tR.classList.toggle('on',mode==='rows');tC.classList.toggle('on',mode==='cols');
-    eqs.innerHTML=eqCard(`${r} × ${c} = ${n}`,`${c}개씩 ${r}줄`)+eqCard(`${n} ÷ ${r} = ${c}`,`${n}개를 ${r}묶음으로 나누면 한 묶음에 ${c}개`,mode==='rows')+eqCard(`${n} ÷ ${c} = ${r}`,`${n}개를 ${c}묶음으로 나누면 한 묶음에 ${r}개`,mode==='cols');
-    sent.textContent=mode==='rows'?`점 ${n}개 → ${r}묶음, 한 묶음에 ${c}개`:`점 ${n}개 → ${c}묶음, 한 묶음에 ${r}개`;rs.upd();cs.upd()};
-  el.append(h('div',{class:'ctl'},rs.el,cs.el),h('div',{class:'ctl'},tR,tC),wrap,sent,eqs);draw()},
- make(){const qs=[];
-  {const r=R(2,5),c=R(3,7),n=r*c;
-   qs.push({type:'num',text:`점 ${n}개를 ${r}줄로 똑같이 나누었어요. ${n} ÷ ${r} = □`,html:`점 ${n}개를 ${r}줄로 똑같이 나누었어요.<br>${n} ÷ ${r} = ${BOX}`,vis:el=>array(el,r,c,'rows'),answer:c,
-    hint:`<b>${r} × ${BOX} = ${n}</b> 을 떠올려 보세요. 한 줄에 점이 몇 개인가요?`,explain:`${r} × ${c} = ${n} 이니까 <b>${n} ÷ ${r} = ${c}</b>예요. 곱셈과 나눗셈은 한 가족!`})}
-  {const r=R(3,9),c=R(3,9),n=r*c;
-   qs.push({type:'num',text:`${c} × ${r} = ${n} 입니다. ${n} ÷ ${c} = □`,html:`${c} × ${r} = ${n} 입니다.<br>${n} ÷ ${c} = ${BOX}`,answer:r,
-    hint:`${c} × ${BOX} = ${n} 에서 ${BOX}에 들어갈 수를 찾아요. 위의 곱셈식을 다시 보세요!`,explain:`${c} × ${r} = ${n} 이면 <b>${n} ÷ ${c} = ${r}</b>, ${n} ÷ ${r} = ${c} 예요.`})}
-  {const r=R(3,6),c=R(4,8),n=r*c;
-   qs.push({type:'num',text:`쿠키 ${n}개를 접시 ${r}개에 똑같이 나누어 담으려고 해요. 한 접시에 몇 개씩 담을 수 있을까요?`,html:`쿠키 ${n}개를 접시 ${r}개에 똑같이 나누어 담아요.<br>한 접시에 몇 개씩일까요?`,
-    vis:el=>el.append(h('p',{class:'sent',style:'font-size:30px'},'🍪'.repeat(Math.min(n,12))+(n>12?` … 모두 ${n}개`:''))),answer:c,
-    after:el=>{el.innerHTML='';array(el,r,c,'rows')},
-    hint:`식으로 쓰면 ${n} ÷ ${r} 이에요. <b>${r} × ${BOX} = ${n}</b> 을 떠올려 보세요.`,explain:`접시 ${r}개에 ${c}개씩 담으면 ${r} × ${c} = ${n}개!<br><b>${n} ÷ ${r} = ${c}</b>`})}
-  {const r=R(4,8),c=R(4,9),n=r*c;
-   qs.push({type:'choice',why:true,text:`${n} ÷ ${r} 의 몫을 구할 때 떠올리면 좋은 식은 무엇일까요?`,
-    choices:[{html:`${r} × ${c} = ${n}`,ok:true},{html:`${r} + ${c} = ${r+c}`},{html:`${n} × ${r} = ${n*r}`}],
-    hint:`나눗셈 ${n} ÷ ${r} 은 “${r}에 얼마를 곱하면 ${n}이 될까?”와 같은 질문이에요.`,
-    explain:`${r} × ${c} = ${n} 이니까 ${n}을 ${r}묶음으로 나누면 한 묶음에 ${c}개! <b>${n} ÷ ${r} = ${c}</b>`})}
-  return qs}},
-
-/* 3. 분수: 전체와 부분 */
-{id:'frac',name:'분수 조각',ico:'½',col:'var(--C)',
- q:'조각이 많아지면 한 조각은?',
- big:'전체를 똑같이 나누면 한 조각은 전체의 얼마일까?',
- tip:'조각 수를 바꾸고, 조각을 눌러 색칠해 보세요. 분수가 어떻게 바뀌나요?',
- key:'<b>전체를 똑같이 나누어야</b> 분수로 나타낼 수 있어요.<br>똑같이 나눈 조각이 <b>많을수록 한 조각은 작아져요.</b><br>그래서 '+frac(1,3)+' 이 '+frac(1,5)+' 보다 커요.',
- explore(el){let n=4,k=0,showBad=false,showLad=false;
-  const barW=h('div'),out=h('div',{class:'bigfr'}),sent=h('p',{class:'sent'}),extra=h('div');
-  const ns=stepper('나눈 조각',()=>n,v=>{n=Math.max(2,Math.min(8,v));k=Math.min(k,n);draw()});
-  const tB=h('button',{class:'tog',type:'button',onclick:()=>{tap();showBad=!showBad;drawExtra()}},'똑같이 안 나누면?');
-  const tL=h('button',{class:'tog',type:'button',onclick:()=>{tap();showLad=!showLad;drawExtra()}},'한 조각 크기 비교');
-  const upOut=()=>{out.innerHTML=k?frac(k,n):'';sent.textContent=k?`전체를 똑같이 ${n}${ro(n)} 나눈 것 중의 ${k}`:'조각을 눌러 색칠해 보세요!'};
-  const draw=()=>{barW.innerHTML='';fracBar(barW,n,k,{paint:cnt=>{k=cnt;upOut()}});upOut();ns.upd()};
-  const drawExtra=()=>{extra.innerHTML='';tB.classList.toggle('on',showBad);tL.classList.toggle('on',showLad);
-    if(showBad){const w=h('div',{class:'card',style:'box-shadow:none;margin-top:12px'});const b=h('div',{class:'bad'});fracBar(b,3,1,{flex:[3,1,2]});
-      w.append(b,h('p',{class:'sent'},'조각 크기가 달라요 → 분수로 나타낼 수 없어요!'));extra.append(w)}
-    if(showLad){const g=h('div',{class:'ladder'});for(let d=2;d<=8;d++){g.append(h('span',{html:frac(1,d)}));const c=h('div');fracBar(c,d,1,{mini:true});g.append(c)}
-      extra.append(g,h('p',{class:'sent'},'아래로 갈수록 조각 수가 많아지고, 한 조각은 작아져요.'))}};
-  el.append(h('div',{class:'ctl'},ns.el),barW,out,sent,h('div',{class:'ctl'},tB,tL),extra);draw();drawExtra()},
- make(){const qs=[];
-  {const n=R(3,8),k=R(1,n-1);const opts=[[k,n],[n-k===k?Math.min(k+1,n-1):n-k,n],[k,n-k]];
-   if(opts[1][0]===k)opts[1]=[k,n+1];
-   const seen=new Set(),ch=[];opts.forEach((o,i)=>{const s=o.join('/');if(!seen.has(s)){seen.add(s);ch.push({html:frac(o[0],o[1]),ok:i===0})}});
-   qs.push({type:'choice',two:true,text:'색칠한 부분은 전체의 얼마일까요?',vis:el=>fracBar(el,n,k),choices:ch,
-    hint:'전체를 똑같이 몇 조각으로 나누었는지 먼저 세어 보세요. 그중 색칠한 조각은 몇 개인가요?',
-    explain:`전체를 똑같이 ${n}조각으로 나눈 것 중의 ${k}조각 → <b>${frac(k,n)}</b>`})}
-  {const n=R(3,8),k=R(1,n-1);let fb;
-   qs.push({type:'paint',text:`${k}/${n} 만큼 색칠해 보세요.`,html:`${frac(k,n)} 만큼 색칠해 보세요.`,vis:(el,lock)=>{fb=fracBar(el,n,0,{paint:()=>{},locked:lock})},count:()=>fb.count(),answer:k,ansHtml:`${k}조각`,
-    hint:()=>`${frac(k,n)}은 전체를 똑같이 ${n}조각으로 나눈 것 중의 <b>${k}조각</b>이에요. 지금 ${fb.count()}조각을 칠했어요.`,
-    explain:`분모 ${n}은 전체를 나눈 조각 수, 분자 ${k}는 그중 색칠한 조각 수예요.`})}
-  {const a=R(2,5),b=R(a+2,8);const bars=el=>{const g=h('div',{class:'ladder'});[a,b].forEach(d=>{g.append(h('span',{html:frac(1,d)}));const c=h('div');fracBar(c,d,1,{mini:true});g.append(c)});el.append(g)};
-   qs.push({type:'choice',two:true,text:`1/${a} 과 1/${b} 중 더 큰 분수를 골라 보세요.`,html:'두 분수 중 더 큰 분수를 골라 보세요.',choices:shuffle([{html:frac(1,a),ok:true},{html:frac(1,b)}]),after:bars,keep:true,
-    hint:`분모가 클수록 전체를 더 많은 조각으로 나눈 거예요. 조각이 많아지면 한 조각은 어떻게 될까요?`,
-    explain:`${frac(1,a)}은 ${a}조각 중 하나, ${frac(1,b)}은 ${b}조각 중 하나예요. 조각이 적은 ${frac(1,a)}의 한 조각이 더 커요.`})}
-  {const s=R(2,4),L=s+R(2,4);
-   qs.push({type:'choice',why:true,text:`1/${s} 과 1/${L} 중 더 큰 것과 그 까닭으로 알맞은 것은 무엇일까요?`,html:`${frac(1,s)} 과 ${frac(1,L)} 중 더 큰 것과<br>그 까닭으로 알맞은 것은?`,
-    choices:[{html:`${frac(1,s)} — 전체를 더 적은 조각으로 나눠서 한 조각이 크기 때문에`,ok:true},{html:`${frac(1,L)} — ${L}이 ${s}보다 큰 수이기 때문에`},{html:'둘이 같아요 — 분자가 둘 다 1이기 때문에'}],
-    hint:'분모의 수가 크다고 분수가 큰 것은 아니에요. 분모는 “몇 조각으로 나누었는지”를 알려 줘요.',
-    explain:`분모는 나눈 조각 수! 조각이 적을수록 한 조각이 커요. 그래서 <b>${frac(1,s)} > ${frac(1,L)}</b>`})}
-  return qs}},
-
-/* 4. 10배 관계 */
-{id:'ten',name:'10배의 비밀',ico:'×10',col:'var(--D)',
- q:'4 × 3을 알면 40 × 3도 알까?',
- big:'4 × 3 = 12 를 알면 40 × 3 은 바로 알 수 있을까?',
- tip:'수를 바꿔 보세요. 왼쪽은 <b>일 모형</b>, 오른쪽은 <b>십 모형</b>이에요. 모양이 어떻게 닮았나요?',
- key:'한 묶음이 <b>10배</b>가 되면, 전체도 <b>10배</b>가 돼요.<br><b>4 × 3 = 12</b> → <b>40 × 3 = 120</b>',
- explore(el){let a=4,b=3;
-  const wrap=h('div'),eqs=h('div',{class:'eqs'});
-  const as=stepper('한 묶음',()=>a,v=>{a=Math.max(1,Math.min(9,v));draw()}),bs=stepper('묶음 수',()=>b,v=>{b=Math.max(2,Math.min(5,v));draw()});
-  const draw=()=>{wrap.innerHTML='';const L=h('div',{class:'panel'},h('h4',{},`${a} × ${b}`)),Rr=h('div',{class:'panel'},h('h4',{},`${a*10} × ${b}`));
-    for(let i=0;i<b;i++){const p1=h('div',{class:'prow'}),p2=h('div',{class:'prow'});for(let j=0;j<a;j++){p1.append(h('span',{class:'one'}));p2.append(h('span',{class:'rod'}))}L.append(p1);Rr.append(p2)}
-    wrap.append(h('div',{class:'tenp'},L,h('div',{class:'arrow',html:'<span>➜</span>10배'}),Rr));
-    eqs.innerHTML=eqCard(`${a} × ${b} = ${a*b}`,`일 모형 ${a}개씩 ${b}묶음`)+eqCard(`${a*10} × ${b} = ${a*b*10}`,`십 모형 ${a}개씩 ${b}묶음`,true);as.upd();bs.upd()};
-  el.append(h('div',{class:'ctl'},as.el,bs.el),wrap,eqs);draw()},
- make(){const qs=[];
-  {const a=R(2,9),b=R(2,9),p=a*b;
-   qs.push({type:'num',text:`${a} × ${b} = ${p} 입니다. ${a*10} × ${b} = □`,html:`${a} × ${b} = ${p} 입니다.<br>${a*10} × ${b} = ${BOX}`,answer:p*10,
-    hint:`${a*10}은 ${a}의 몇 배일까요? 곱하는 수가 10배가 되면 곱도 10배가 돼요.`,explain:`${a*10}은 ${a}의 10배 → 곱도 10배! <b>${p} × 10 = ${p*10}</b>`})}
-  {const a=R(2,9),b=R(2,9),p=a*b;
-   qs.push({type:'num',text:`${a} × ${b} = ${p} 입니다. ${a} × ${b*10} = □`,html:`${a} × ${b} = ${p} 입니다.<br>${a} × ${b*10} = ${BOX}`,answer:p*10,
-    hint:`이번에는 뒤의 수 ${b*10}이 ${b}의 10배예요. 곱은 어떻게 될까요?`,explain:`어느 쪽 수가 10배가 되어도 곱은 10배! <b>${a} × ${b*10} = ${p*10}</b>`})}
-  {const a=R(2,9),b=R(2,9);
-   qs.push({type:'choice',text:`${a*10} × ${b} 는 ${a} × ${b} 의 몇 배일까요?`,choices:[{html:'10배',ok:true},{html:'2배'},{html:'100배'},{html:'같아요'}],
-    hint:`${a*10} 안에는 ${a}가 몇 번 들어 있을까요? 십 모형 하나는 일 모형 몇 개와 같나요?`,
-    explain:`${a*10}은 ${a}의 10배라서 ${a*10} × ${b} 는 ${a} × ${b} 의 <b>10배</b>예요. (${a*b} → ${a*b*10})`})}
-  {const a=R(2,9),b=R(2,5),p=a*b;
-   qs.push({type:'choice',why:true,text:`${a*10} × ${b} = ${p*10} 인 까닭으로 알맞은 것은 무엇일까요?`,
-    choices:[{html:`${a} × ${b} = ${p} 이고, ${a*10}은 ${a}의 10배라서 곱도 10배가 되기 때문에`,ok:true},{html:`${a} × ${b} = ${p} 뒤에 아무 수나 하나 붙이면 되기 때문에`},{html:`${a*10} + ${b} 를 계산하면 되기 때문에`}],
-    hint:'십 모형 한 개는 일 모형 10개와 같아요. 모형 그림을 떠올려 보세요.',
-    explain:`일 모형 대신 십 모형으로 바꾸면 모양은 같고, 크기만 10배! 그래서 <b>${p} → ${p*10}</b>`})}
-  return qs}}
-];
-
-/* ---------- 화면 ---------- */
-let keyHandler=null;
-document.addEventListener('keydown',e=>{if(keyHandler)keyHandler(e)});
-const total=()=>ACTS.reduce((s,a)=>s+(STARS[a.id]||0),0);
-const starRow=n=>`<span class="stars" aria-label="별 ${n}개">${[0,1,2].map(i=>i<n?'★':'<span class="off">★</span>').join('')}</span>`;
-const topBar=(act,title)=>h('div',{class:'top'},h('button',{class:'back',type:'button',onclick:()=>{tap();home()}},'← 처음으로'),h('div',{class:'t jua'},title),h('div',{class:'total',html:`⭐ <b>${total()}</b> / ${ACTS.length*3}`}));
-const show=(...nodes)=>{keyHandler=null;try{speechSynthesis.cancel()}catch(_){}app.innerHTML='';app.append(...nodes);scrollTo(0,0)};
-
-function home(){document.documentElement.style.setProperty('--c','var(--A)');
-  const g=h('div',{class:'grid'});
-  ACTS.forEach((a,i)=>g.append(h('button',{class:'act',type:'button',style:`--c:${a.col}`,onclick:()=>{tap();explore(a)}},
-    h('span',{class:'ico jua'},a.ico),h('span',{class:'nm jua'},`${i+1}. ${a.name}`),h('span',{class:'qq'},a.q),h('span',{html:starRow(STARS[a.id]||0)}))));
-  show(h('div',{class:'card'},h('div',{class:'hero'},h('span',{html:buddySVG()}),h('div',{},h('h1',{class:'jua'},'관계로 보는 수학'),h('p',{class:'lead'},'수와 수 사이의 “관계”를 찾으면 어려운 문제도 쉬워져요!')))),
-    buddy('안녕! 나는 <b>생각이</b>야. 활동을 하나 골라 볼까? 🔊 버튼을 누르면 문제를 읽어 줄게.'),g,
-    h('p',{class:'foot'},'3학년 수학 · 덧셈과 뺄셈 · 나눗셈 · 분수 · 곱셈 | 각 활동: 직접 만져 보기 → 문제 3개 → 왜 그럴까? 1개'))}
-
-function explore(act){document.documentElement.style.setProperty('--c',act.col);
-  const area=h('div');
-  show(topBar(act,act.name),
-    h('div',{class:'card'},h('div',{class:'qrow'},spk(act.big),h('p',{class:'q'},act.big))),
-    buddy(act.tip,'think'),
-    h('div',{class:'card'},area,h('div',{class:'key',html:'💡 '+act.key})),
-    h('button',{class:'big',type:'button',onclick:()=>{tap();quiz(act)}},'문제 풀러 가기 →'));
-  act.explore(area)}
-
-function quiz(act){const qs=act.make();let i=0,score=0;
-  const step=()=>{if(i>=qs.length)return result(act,score,qs.length);
-    question(act,qs[i],i,qs.length,ok=>{if(ok)score++;i++;step()})};
-  step()}
-
-function question(act,q,idx,n,done){
-  const prog=h('div',{class:'prog'});for(let j=0;j<n;j++)prog.append(h('i',{class:j<idx?'done':j===idx?'cur':''}));
-  prog.append(h('span',{class:'lbl'},q.why?'💡 왜 그럴까?':`문제 ${idx+1}`));
-  const vis=h('div'),ans=h('div'),fbk=h('div',{class:'fbk',role:'status'});
-  let tries=0,finished=false;
-  const nextBtn=first=>h('button',{class:'big',type:'button',onclick:()=>{tap();done(first)}},idx<n-1?'다음 문제 →':'결과 보기 ⭐');
-  const hint=()=>typeof q.hint==='function'?q.hint():q.hint;
-  const end=(first)=>{finished=true;keyHandler=null;if(q.after){if(!q.keep)vis.innerHTML='';q.after(vis)}fbk.append(nextBtn(first));setTimeout(()=>fbk.scrollIntoView({behavior:'smooth',block:'nearest'}),50)};
-  const check=ok=>{if(finished)return;
-    if(ok){good();burst();fbk.className='fbk ok pop';fbk.innerHTML=`<b class="h">${['정답이에요! 🎉','맞았어요! 👏','훌륭해요! 🌟'][R(0,2)]}</b><br>${q.explain}`;end(tries===0);return true}
-    tries++;bad();
-    if(tries<2){fbk.className='fbk no';fbk.innerHTML=`<b class="h">다시 생각해 볼까요? 🤔</b><br>${hint()}`;void fbk.offsetWidth;fbk.classList.add('shake')}
-    else{fbk.className='fbk no';fbk.innerHTML=`<b class="h">${q.type==='choice'?'괜찮아요! 초록색이 정답이에요.':`괜찮아요! 정답은 ${q.ansHtml!=null?q.ansHtml:q.answer} 이에요.`}</b><br>${q.explain}`;if(q.reveal)q.reveal();end(false)}
-    return false};
-
-  if(q.type==='num'){
-    const d=h('div',{class:'disp','aria-live':'polite'});let v='';
-    const set=s=>{v=s;d.textContent=v};
-    const press=k=>{if(finished)return;if(k==='del'){tap();set(v.slice(0,-1))}else if(k==='ok'){if(!v){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');return}if(!check(+v===q.answer)&&!finished){set('');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake')}}else if(v.length<4){tap();set(v==='0'?k:v+k)}};
-    const pad=h('div',{class:'np'});['1','2','3','4','5','6','7','8','9','del','0','ok'].forEach(k=>pad.append(h('button',{type:'button',class:k==='del'?'del':k==='ok'?'ok':null,'aria-label':k==='del'?'지우기':k==='ok'?'확인':k,onclick:()=>press(k)},k==='del'?'⌫ 지우기':k==='ok'?'확인 ✓':k)));
-    ans.append(d,pad);
-    keyHandler=e=>{if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace'){e.preventDefault();press('del')}else if(e.key==='Enter'){e.preventDefault();press('ok')}};
-  }
-  if(q.type==='choice'){
-    const box=h('div',{class:'chs'+(q.two?' two':'')});const btns=[];
-    const list=shuffle(q.choices.slice());
-    list.forEach((c,ci)=>{const b=h('button',{class:'ch',type:'button',onclick:()=>{if(finished||b.disabled)return;
-      const ok=check(!!c.ok);if(ok)b.classList.add('okc');else{b.classList.add('noc');b.disabled=true;if(finished)btns.forEach(x=>{if(x._ok)x.classList.add('okc')})}}},
-      h('span',{class:'mk'},'①②③④'[ci]),h('span',{html:c.html}));b._ok=!!c.ok;btns.push(b);box.append(b)});
-    ans.append(box);
-  }
-  if(q.type==='paint'){
-    q.vis&&q.vis(vis,()=>finished);
-    ans.append(h('button',{class:'big',type:'button',onclick:()=>{if(finished)return;check(q.count()===q.answer)}},'다 칠했어요 ✓'));
-  } else if(q.vis) q.vis(vis);
-
-  show(topBar(act,act.name),h('div',{class:'card'},prog,h('div',{class:'qrow'},spk(q.text),h('p',{class:'q',html:q.html||q.text})),vis,ans,fbk));
-  if(q.why)app.insertBefore(buddy('이번엔 <b>까닭</b>을 찾아보자. 답보다 “왜?”가 더 중요해!','think'),app.children[1]);
-}
-
-function result(act,score,n){const stars=score>=n?3:score>=n-1?2:1;
-  if(stars>(STARS[act.id]||0)){STARS[act.id]=stars;saveStars()}
-  const idx=ACTS.indexOf(act),nx=ACTS[(idx+1)%ACTS.length];
-  const msg=stars===3?'완벽해요! 관계를 찾는 눈이 생겼어요!':stars===2?'아주 잘했어요! 한 번 더 하면 별 3개!':'잘했어요! 다시 해 보면 더 쉬워질 거예요.';
-  good();burst();
-  show(topBar(act,act.name),
-    h('div',{class:'card res'},h('h2',{class:'jua',style:'font-size:40px;margin:0'},'활동 끝!'),
-      h('div',{class:'stars',html:[0,1,2].map(i=>i<stars?'<span>★</span>':'<span class="off">★</span>').join('')}),
-      h('p',{style:'font-size:24px;font-weight:800;margin:0'},msg),h('p',{style:'color:var(--mut);margin:6px 0 0'},`한 번에 맞힌 문제: ${score} / ${n}`),
-      h('div',{class:'key',style:'text-align:left',html:'💡 오늘 찾은 관계<br>'+act.key})),
-    h('div',{class:'btns'},
-      h('button',{class:'big ghost',type:'button',onclick:()=>{tap();quiz(act)}},'🔁 새 문제로 다시'),
-      h('button',{class:'big',type:'button',style:`--c:${nx.col}`,onclick:()=>{tap();explore(nx)}},`다음: ${nx.name} →`)),
-    h('button',{class:'big ghost',type:'button',onclick:()=>{tap();home()}},'🏠 활동 고르기'))}
-
-home();
-}
-</script>
+  <p class="foot">3학년 1반 수학 교실</p>
+</main>
 </body>
 </html>
