@@ -15,6 +15,7 @@
 3. 고친 뒤 브라우저에서 열리는지, 콘솔 오류가 없는지 확인합니다.
 4. 바뀐 내용을 쉬운 말로 3줄 이내로 알려 줍니다.
 5. 사용자가 "올려 줘"라고 하면 커밋하고 GitHub에 올립니다(push).
+   Claude Code에서는 이 일을 `git-uploader` 에이전트(`.claude/agents/git-uploader.md`)에게 맡깁니다.
 
 ## 3. 커밋(수정 기록) 규칙
 - 한 번의 커밋에는 **한 가지 변경만** 담습니다.
@@ -45,3 +46,4 @@
 | `suriryeok.html` | 관계로 보는 수학 — 3학년 수리력 놀이터 |
 | `hello.html` | 우리 반 인사 페이지 |
 | `CLAUDE.md` | 이 규칙 파일 |
+| `.claude/agents/git-uploader.md` | 커밋하고 GitHub에 올리는 에이전트(되돌리기도 함) |
