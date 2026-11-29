@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원의 비밀을 찾아라</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 3학년 2학기 '원' 단원: 직접 그리고 끌고 돌리며 원의 규칙 찾기
+   디자인: DESIGN (5).md '햇살 게시판' 규칙 (글꼴만 Pretendard로 바꿈)
+   흐름: 활동 고르기 → 만져 보며 찾기 → 문제 3개 → 왜 그럴까? 1개 → 별 받기 */
+:root{--cream:#fff8e7;--ch:#2b2b2b;--peach:#ffd9c2;--mint:#d4f0dc;--sky:#d6e9ff;--lemon:#fff0a6;--dz:#ffc93c;
+--F:'Pretendard','Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ch);font-family:var(--F);font-size:20px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:800;line-height:1.2;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible,a:focus-visible{outline:4px solid var(--ch);outline-offset:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+/* 위 줄 */
+.nav{position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:3px solid var(--ch)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
+.total{display:inline-flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--ch);border-radius:100px;padding:4px 16px;font-weight:800;box-shadow:3px 3px 0 var(--ch);white-space:nowrap}
+/* 단추 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:8px 26px;border:3px solid var(--ch);border-radius:100px;background:#fff;color:var(--ch);font-size:20px;font-weight:800;text-decoration:none;box-shadow:5px 5px 0 var(--ch);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ch)}
+.btn.primary{background:var(--dz)}
+.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:5px 5px 0 var(--ch)}
+.btn.sm{min-height:54px;padding:6px 18px;font-size:18px;box-shadow:3px 3px 0 var(--ch);white-space:nowrap}
+.pill{min-width:58px;min-height:58px;border:3px solid var(--ch);border-radius:100px;background:#fff;font-size:26px;font-weight:800;line-height:1;box-shadow:3px 3px 0 var(--ch)}
+.pill:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ch)}
+.star{width:26px;height:26px;flex:none}
+.stars{display:flex;gap:4px}
+/* 구역 */
+.sec{padding:56px 0;border-bottom:3px solid var(--ch)}
+.sky{background:var(--sky)}.mint{background:var(--mint)}.peach{background:var(--peach)}.lemon{background:var(--lemon)}
+.hero{position:relative;overflow:hidden;padding:76px 0 92px}
+.hero .wrap{position:relative;z-index:1}
+.deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+.deco svg{position:absolute}
+.deco .sun{right:6%;top:26px;width:120px}.deco .cloud{right:25%;top:64px;width:140px}.deco .dz1{left:-18px;bottom:-24px;width:110px}.deco .dz2{right:3%;bottom:-18px;width:84px}
+.eyebrow{display:inline-block;background:#fff;border:3px solid var(--ch);border-radius:100px;padding:2px 14px;font-weight:700;font-size:16px;margin:0 0 16px;box-shadow:3px 3px 0 var(--ch)}
+.hero h1{font-size:clamp(42px,7vw,80px);margin:0 0 18px}
+.lead{max-width:560px;font-size:21px;margin:0 0 30px}
+h2{font-size:clamp(30px,4.4vw,48px);margin:0 0 26px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:#fff;border:3px solid var(--ch);border-radius:24px;padding:24px;box-shadow:5px 5px 0 var(--ch);display:flex;flex-direction:column;gap:10px}
+.card .t{display:flex;align-items:center;gap:14px}
+.card h3{font-size:26px}
+.card p{margin:0;flex:1}
+.card .btn{align-self:flex-start}
+.num{display:inline-flex;width:56px;height:56px;align-items:center;justify-content:center;border-radius:50%;background:var(--dz);border:3px solid var(--ch);font-size:24px;font-weight:800;flex:none}
+.meter{background:#fff;border:3px solid var(--ch);border-radius:24px;padding:22px;box-shadow:5px 5px 0 var(--ch);text-align:center;max-width:520px}
+.meter p{margin:0}
+.mnum{font-size:56px;font-weight:800;line-height:1.1;margin:4px 0 12px!important}
+.bar{height:24px;border:3px solid var(--ch);border-radius:100px;background:var(--cream);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--dz);transition:width .4s}
+/* 활동 */
+.act{min-height:calc(100vh - 79px)}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.head h2{margin:0}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding:0;list-style:none}
+.steps li{background:#fff;border:3px solid var(--ch);border-radius:100px;padding:2px 14px;font-size:17px;font-weight:700}
+.steps li.on{background:var(--dz)}
+.steps li.done::before{content:"✓ "}
+.play{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.board{background:#fff;border:3px solid var(--ch);border-radius:24px;box-shadow:5px 5px 0 var(--ch);padding:8px}
+.board svg{display:block;width:100%;height:auto;max-height:72vh;touch-action:none}
+.side{display:flex;flex-direction:column;gap:16px}
+.box{background:#fff;border:3px solid var(--ch);border-radius:24px;padding:18px 20px;box-shadow:5px 5px 0 var(--ch)}
+.box p{margin:0}
+.tip{font-weight:700}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ctl+.ctl{margin-top:12px}
+.ctl .lab{font-weight:700;min-width:4.5em}
+.ctl .val{min-width:5.6em;text-align:center;font-size:21px;font-weight:800}
+.big{font-size:40px;font-weight:800;line-height:1.2}
+.stack{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+/* 문제 */
+.quiz{max-width:760px}
+.prog{display:flex;gap:10px;align-items:center;margin-bottom:14px;font-weight:700}
+.prog i{width:20px;height:20px;border-radius:50%;border:3px solid var(--ch);background:#fff}
+.prog i.done{background:var(--ch)}.prog i.cur{background:var(--dz)}
+.q{font-size:clamp(23px,3.2vw,29px);font-weight:800;line-height:1.45;margin:0 0 12px!important}
+.fig{display:flex;justify-content:center;margin:4px 0 14px}
+.fig:empty{display:none}
+.fig svg{width:min(250px,68vw);height:auto}
+.choices{display:grid;gap:12px}
+.choice{min-height:62px;text-align:left;padding:10px 20px;border:3px solid var(--ch);border-radius:20px;background:#fff;font-size:21px;font-weight:700;box-shadow:4px 4px 0 var(--ch)}
+.choice:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ch)}
+.choice.ok{background:var(--dz)}
+.choice.no{text-decoration:line-through;opacity:.5;cursor:default}
+.disp{min-height:76px;max-width:220px;border:3px solid var(--ch);border-radius:20px;background:#fff;font-size:42px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 14px}
+.disp small{font-size:22px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:0 auto}
+.pad button{min-height:62px;border:3px solid var(--ch);border-radius:18px;background:#fff;font-size:28px;font-weight:800;box-shadow:3px 3px 0 var(--ch)}
+.pad button.go{background:var(--dz);font-size:22px}
+.pad button.del{font-size:20px}
+.pad button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ch)}
+.fb{margin-top:18px;border-top:3px dashed var(--ch);padding-top:14px;font-size:21px}
+.fb:empty{display:none}
+.fb b{display:block;font-size:23px}
+.fb .btn{margin-top:14px}
+.result{text-align:center;max-width:640px;margin:0 auto}
+.result .stars{justify-content:center;margin:14px 0}
+.result .star{width:64px;height:64px}
+.result p{margin:6px 0}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.foot{background:var(--ch);color:var(--cream);padding:22px 0;font-size:16px}
+@media(max-width:860px){.play{grid-template-columns:1fr}}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.sec{padding:40px 0}.hero{padding:56px 0 76px}.deco .cloud{display:none}.deco .sun{width:84px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const U=30,C=200;                       // 판: 1칸 = 1cm = 30, 가운데 = (200,200)
+const K={ch:'#2b2b2b',dz:'#ffc93c',sky:'#d6e9ff',mint:'#d4f0dc',peach:'#ffd9c2',lemon:'#fff0a6',cream:'#fff8e7'};
+const ACTS=[
+ {id:'compass',name:'컴퍼스로 그리기',bg:'sky',q:'컴퍼스로 어떻게 원을 그릴까?',
+  goal:'노란 점을 끌어 원을 한 바퀴 완성해 보세요.',rule:'컴퍼스를 벌린 만큼이 반지름이고, 침을 꽂은 곳이 원의 중심이에요.'},
+ {id:'radius',name:'중심과 반지름',bg:'mint',q:'한 원의 반지름은 모두 같을까?',
+  goal:'반지름을 3개 이상 그어 길이를 비교해 보세요.',rule:'한 원에서 반지름은 모두 같아요.'},
+ {id:'diam',name:'가장 긴 선 찾기',bg:'peach',q:'원 안에서 가장 긴 선은 어디일까?',
+  goal:'원 안에서 가장 긴 선을 찾아보세요.',rule:'지름은 원의 중심을 지나는 가장 긴 선분이고, 반지름의 2배예요.'},
+ {id:'pattern',name:'원으로 무늬 만들기',bg:'lemon',q:'원 무늬를 똑같이 만들 수 있을까?',
+  goal:'점선 무늬와 똑같이 원을 찍어 보세요.',rule:'중심의 자리와 반지름을 알면 원을 똑같이 그릴 수 있어요.'}
+];
+const app=document.getElementById('app');
+let STARS={};try{STARS=JSON.parse(localStorage.getItem('won-stars')||'{}')||{}}catch(_){STARS={}}
+const save=()=>{try{localStorage.setItem('won-stars',JSON.stringify(STARS))}catch(_){}};
+const total=()=>ACTS.reduce((s,a)=>s+(STARS[a.id]||0),0);
+
+/* ---------- 그림 조각 ---------- */
+function starSvg(on){return `<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="${on?K.dz:'#fff'}" stroke="${K.ch}" stroke-width="2" stroke-linejoin="round"/></svg>`}
+function starRow(n){let s='';for(let i=0;i<3;i++)s+=starSvg(i<n);return `<span class="stars" role="img" aria-label="별 ${n}개">${s}</span>`}
+const SUN=(()=>{let r='';for(let i=0;i<8;i++){const a=i*Math.PI/4;r+=`<line x1="${60+Math.cos(a)*40}" y1="${60+Math.sin(a)*40}" x2="${60+Math.cos(a)*54}" y2="${60+Math.sin(a)*54}"/>`}
+ return `<svg class="sun" viewBox="0 0 120 120" aria-hidden="true"><g stroke="${K.ch}" stroke-width="4" stroke-linecap="round">${r}</g><circle cx="60" cy="60" r="30" fill="${K.dz}" stroke="${K.ch}" stroke-width="4"/></svg>`})();
+const CLOUD=`<svg class="cloud" viewBox="0 0 150 80" aria-hidden="true"><path d="M30 70h90a22 22 0 0 0 0-44a30 30 0 0 0-56-10a22 22 0 0 0-34 20a17 17 0 0 0 0 34z" fill="#fff" stroke="${K.ch}" stroke-width="4" stroke-linejoin="round"/></svg>`;
+function DAISY(cls){let p='';for(let i=0;i<8;i++)p+=`<ellipse cx="50" cy="24" rx="11" ry="20" transform="rotate(${i*45} 50 50)" fill="#fff" stroke="${K.ch}" stroke-width="3"/>`;
+ return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${p}<circle cx="50" cy="50" r="13" fill="${K.dz}" stroke="${K.ch}" stroke-width="3"/></svg>`}
+
+/* ---------- 판 그리기 도구 ---------- */
+const rad=d=>d*Math.PI/180;
+const pt=(R,deg,cx=C,cy=C)=>({x:cx+R*Math.cos(rad(deg)),y:cy+R*Math.sin(rad(deg))});
+const angOf=p=>Math.atan2(p.y-C,p.x-C)*180/Math.PI;
+const norm=a=>((a%360)+360)%360;
+function arc(R,a1,a2){const p=pt(R,a1),q=pt(R,a2);return `M${p.x} ${p.y}A${R} ${R} 0 0 1 ${q.x} ${q.y}`}
+function grid(){let g='';for(let k=-6;k<=6;k++){const v=C+k*U;g+=`<line x1="${v}" y1="20" x2="${v}" y2="380"/><line x1="20" y1="${v}" x2="380" y2="${v}"/>`}
+ return `<g stroke="${K.sky}" stroke-width="2">${g}</g>`}
+function label(x,y,t,s=22){return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="${s}" font-weight="800" fill="${K.ch}" stroke="#fff" stroke-width="7" paint-order="stroke" font-family="Pretendard,'Malgun Gothic',sans-serif">${t}</text>`}
+function handle(id,p){return `<g data-h="${id}" style="cursor:grab"><circle cx="${p.x}" cy="${p.y}" r="34" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="15" fill="${K.dz}" stroke="${K.ch}" stroke-width="4"/></g>`}
+const dot=(x,y,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${K.ch}"/>`;
+const ring=(cx,cy,R,w=5,col=K.ch,dash='')=>`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+const seg=(a,b,w=4,col=K.ch,dash='')=>`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+function toSvg(sv,e){const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())}
+function dragger(sv,onMove){let on=null;
+ sv.onpointerdown=e=>{const t=e.target.closest('[data-h]');if(!t)return;on=t.dataset.h;try{sv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();onMove(on,toSvg(sv,e))};
+ sv.onpointermove=e=>{if(on)onMove(on,toSvg(sv,e))};
+ sv.onpointerup=sv.onpointercancel=()=>{on=null}}
+
+/* ---------- 화면 틀 ---------- */
+function topbar(home){return `<div class="nav"><div class="wrap">${home?'<a class="btn sm" href="index.html">← 수학 교실 홈</a>':'<button class="btn sm" id="back">← 활동 고르기</button>'}
+ <span class="total">${starSvg(true)}<span>모은 별 ${total()} / 12</span></span></div></div>`}
+
+function home(){
+ const t=total();
+ app.innerHTML=`${topbar(true)}
+ <header class="sec lemon hero"><div class="deco">${SUN}${CLOUD}${DAISY('dz1')}${DAISY('dz2')}</div><div class="wrap">
+  <p class="eyebrow">3학년 2학기 · 원</p>
+  <h1>원의 비밀을<br>찾아라!</h1>
+  <p class="lead">원을 직접 그리고, 끌고, 돌려 보며 원의 규칙을 찾아요.</p>
+  <button class="btn primary" data-go="0">1번부터 시작하기</button></div></header>
+ <section class="sec sky"><div class="wrap"><h2>활동 고르기</h2><div class="cards">
+  ${ACTS.map((a,i)=>`<article class="card"><div class="t"><span class="num">${i+1}</span><h3>${a.name}</h3></div><p>${a.q}</p>${starRow(STARS[a.id]||0)}<button class="btn" data-go="${i}">들어가기</button></article>`).join('')}
+ </div></div></section>
+ <section class="sec mint"><div class="wrap"><h2>내가 모은 별</h2><div class="meter"><p>네 활동에서 모은 별</p><p class="mnum">${t} / 12</p><div class="bar"><i style="width:${t/12*100}%"></i></div></div></div></section>
+ <footer class="foot"><div class="wrap">3학년 1반 수학 교실 · 원의 비밀을 찾아라</div></footer>`;
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openAct(+b.dataset.go));
+}
+
+function openAct(i){
+ const a=ACTS[i];
+ app.innerHTML=`${topbar(false)}<section class="sec act ${a.bg}"><div class="wrap">
+  <div class="head"><span class="num">${i+1}</span><h2>${a.name}</h2></div>
+  <ol class="steps" id="steps"><li>만져 보며 찾기</li><li>문제 3개</li><li>왜 그럴까?</li></ol>
+  <div id="stage"></div></div></section>`;
+ window.scrollTo(0,0);
+ app.querySelector('#back').onclick=home;
+ const stage=app.querySelector('#stage');
+ const setStep=n=>app.querySelectorAll('#steps li').forEach((li,k)=>li.className=k<n?'done':k===n?'on':'');
+ setStep(0);
+ const sv=EX[a.id](stage,()=>{goBtn.disabled=false;goal.textContent='다 찾았어요! 문제를 풀어 볼까요?'});
+ const side=stage.querySelector('.side');
+ side.insertAdjacentHTML('beforeend',`<div class="box"><p class="tip" id="goal">${a.goal}</p><button class="btn primary" id="toQuiz" disabled style="margin-top:12px">문제 풀러 가기 →</button></div>`);
+ const goBtn=side.querySelector('#toQuiz'),goal=side.querySelector('#goal');
+ goBtn.onclick=()=>runQuiz(stage,i,setStep);
+}
+function layout(stage,sideHtml,aria){
+ stage.innerHTML=`<div class="play"><div class="board"><svg id="sv" viewBox="0 0 400 400" role="img" aria-label="${aria}"></svg></div><div class="side">${sideHtml}</div></div>`;
+ return stage.querySelector('#sv');
+}
+
+/* ---------- 활동 1~4: 만져 보며 찾기 ---------- */
+const EX={};
+
+EX.compass=(stage,done)=>{
+ let r=3,a=-90,bins=new Set(),fin=false,once=false;
+ const sv=layout(stage,`<div class="box"><p class="tip">노란 점(연필 끝)을 끌어서 한 바퀴 돌려 보세요.</p></div>
+  <div class="box"><div class="ctl"><span class="lab">컴퍼스 벌리기</span><button class="pill" id="rm" aria-label="좁히기">−</button><span class="val" id="rv"></span><button class="pill" id="rp" aria-label="벌리기">+</button></div></div>
+  <div class="box"><p id="msg" aria-live="polite">컴퍼스 침은 판 가운데에 꽂혀 있어요.</p></div>`,'컴퍼스로 원 그리기 판');
+ const msg=stage.querySelector('#msg'),rv=stage.querySelector('#rv');
+ function draw(){
+  const R=r*U,P=pt(R,a),ux=(P.x-C)/R,uy=(P.y-C)/R,L=Math.max(R/2+30,120),h=Math.sqrt(L*L-(R/2)**2);
+  const H={x:(C+P.x)/2+uy*h,y:(C+P.y)/2-ux*h},M={x:(C+P.x)/2-uy*26,y:(C+P.y)/2+ux*26};
+  let arcs='';bins.forEach(b=>arcs+=`<path d="${arc(R,b*10,b*10+10.6)}"/>`);
+  sv.innerHTML=grid()+(fin?ring(C,C,R):`<g fill="none" stroke="${K.ch}" stroke-width="5" stroke-linecap="round">${arcs}</g>`)
+   +seg({x:C,y:C},P,3,K.ch,'8 7')+label(M.x,M.y,`${r}cm`)
+   +seg({x:C,y:C},H,12)+seg({x:C,y:C},H,5,'#fff')+seg(H,P,12)+seg(H,P,5,'#fff')
+   +`<circle cx="${H.x}" cy="${H.y}" r="11" fill="${K.dz}" stroke="${K.ch}" stroke-width="4"/>`+dot(C,C,7)
+   +handle('p',P);
+  rv.textContent=`${r}cm`;
+ }
+ function sweep(a0,a1){const d=((a1-a0+540)%360)-180,n=Math.max(1,Math.ceil(Math.abs(d)/2));
+  for(let k=0;k<=n;k++)bins.add(Math.floor(norm(a0+d*k/n)/10)%36)}
+ dragger(sv,(id,p)=>{const na=angOf(p);if(!fin){sweep(a,na)}a=na;
+  if(!fin&&bins.size>=36){fin=true;
+   msg.innerHTML=`<b>원 완성!</b> 연필 끝은 침에서 언제나 <b>${r}cm</b> 떨어져 있었어요. 이 길이가 <b>반지름</b>이에요.${once?'':' 이제 컴퍼스를 더 벌리거나 좁혀서 다시 그려 보세요.'}`;
+   if(!once){once=true;done()}}
+  draw()});
+ const setR=d=>{const nr=Math.min(5,Math.max(1,r+d));if(nr===r)return;
+  r=nr;bins=new Set();fin=false;msg.textContent=d>0?'컴퍼스를 더 벌렸어요. 원이 어떻게 될까요? 다시 돌려 보세요.':'컴퍼스를 좁혔어요. 원이 어떻게 될까요? 다시 돌려 보세요.';draw()};
+ stage.querySelector('#rm').onclick=()=>setR(-1);
+ stage.querySelector('#rp').onclick=()=>setR(1);
+ draw();
+};
+
+EX.radius=(stage,done)=>{
+ const r=4,R=r*U;let a=-40,lines=[],once=false;
+ const sv=layout(stage,`<div class="box"><p class="tip">노란 점을 원 위에서 움직이고, ‘반지름 긋기’를 눌러 보세요.</p></div>
+  <div class="box stack"><button class="btn primary" id="stamp">여기에 반지름 긋기</button><button class="btn sm" id="clr">모두 지우기</button></div>
+  <div class="box"><p id="msg" aria-live="polite">그은 반지름: 0개</p></div>`,'원의 반지름 긋기 판');
+ const msg=stage.querySelector('#msg');
+ function draw(){
+  const Q=pt(R,a);let s=grid()+ring(C,C,R);
+  lines.forEach(b=>{s+=seg({x:C,y:C},pt(R,b),5)});
+  lines.forEach(b=>{const m=pt(R*.62,b);s+=label(m.x,m.y,`${r}cm`,20)});
+  s+=seg({x:C,y:C},Q,4,K.ch,'8 7')+dot(C,C,7)+label(C,C+30,'중심',20)+handle('q',Q);
+  sv.innerHTML=s;
+ }
+ dragger(sv,(id,p)=>{a=angOf(p);draw()});
+ stage.querySelector('#stamp').onclick=()=>{
+  if(lines.some(b=>Math.abs(((b-a+540)%360)-180)<12)){msg.textContent='그 자리에는 벌써 그었어요. 노란 점을 다른 곳으로 옮겨 봐요.';return}
+  lines.push(a);const n=lines.length;
+  msg.innerHTML=n<3?`그은 반지름: ${n}개. 길이를 비교해 봐요.`:`그은 반지름 ${n}개가 모두 <b>${r}cm</b>! 한 원에서 반지름은 모두 같아요.`;
+  if(n>=3&&!once){once=true;done()}
+  draw()};
+ stage.querySelector('#clr').onclick=()=>{lines=[];msg.textContent='그은 반지름: 0개';draw()};
+ draw();
+};
+
+EX.diam=(stage,done)=>{
+ const r=5,R=r*U;let A=200,B=290,best=0,once=false;
+ const sv=layout(stage,`<div class="box"><p class="tip">두 노란 점을 움직여서 원 안에 가장 긴 선을 만들어 보세요.</p></div>
+  <div class="box"><p>선의 길이</p><p class="big" id="len"></p><p style="margin-top:8px">가장 긴 기록: <b id="best"></b></p></div>
+  <div class="box"><p id="msg" aria-live="polite"></p></div>`,'원 안에 선분 긋기 판');
+ const $l=stage.querySelector('#len'),$b=stage.querySelector('#best'),msg=stage.querySelector('#msg');
+ const gap=()=>{const d=norm(B-A);return d>180?360-d:d};
+ function draw(){
+  const g=gap(),isD=g>179.5,len=2*r*Math.sin(rad(g/2)),P=pt(R,A),Q=pt(R,B),M={x:(P.x+Q.x)/2,y:(P.y+Q.y)/2};
+  const fmt=v=>Math.abs(v-Math.round(v))<.05?String(Math.round(v)):v.toFixed(1);
+  best=Math.max(best,len);
+  let s=grid()+ring(C,C,R);
+  if(isD){s+=seg(P,Q,16,K.dz)}
+  s+=seg(P,Q,5)+dot(C,C,7);
+  const ux=(Q.x-P.x)/(2*R),uy=(Q.y-P.y)/(2*R);
+  if(isD){const m1={x:(P.x+C)/2-uy*26,y:(P.y+C)/2+ux*26},m2={x:(Q.x+C)/2-uy*26,y:(Q.y+C)/2+ux*26};
+   s+=label(m1.x,m1.y,`${r}cm`,20)+label(m2.x,m2.y,`${r}cm`,20)+label(C+uy*34,C-ux*34,`지름 ${2*r}cm`,22)}
+  else{const n=Math.hypot(M.x-C,M.y-C)||1;s+=label(M.x+(M.x-C)/n*26,M.y+(M.y-C)/n*26,`${fmt(len)}cm`,20)+label(C,C+30,'중심',20)}
+  s+=handle('a',P)+handle('b',Q);
+  sv.innerHTML=s;
+  $l.textContent=`${fmt(len)} cm`;$b.textContent=`${fmt(best)} cm`;
+  if(isD){msg.innerHTML=`<b>지름을 찾았어요!</b> 원의 중심을 지나는 선이 가장 길어요. 지름 ${2*r}cm = 반지름 ${r}cm × 2`;if(!once){once=true;done()}}
+  else if(g>150)msg.textContent='거의 다 왔어요! 선이 원의 중심을 지나가게 해 볼까요?';
+  else msg.textContent='선이 원의 중심에서 멀어요. 더 길게 만들어 봐요.';
+ }
+ dragger(sv,(id,p)=>{const na=angOf(p);if(id==='a')A=na;else B=na;
+  if(Math.abs(gap()-180)<5){if(id==='a')A=B+180;else B=A+180}
+  draw()});
+ draw();
+};
+
+EX.pattern=(stage,done)=>{
+ const PATS=[{name:'나란히 세 원',cs:[[-4,2],[0,2],[4,2]]},{name:'과녁 무늬',cs:[[0,1],[0,2],[0,3]]}];
+ let pi=0,x=0,r=1,hit=new Set(),wrong=[],once=false;
+ const sv=layout(stage,`<div class="box"><p class="tip" id="pname"></p><p style="margin-top:6px">점선 무늬와 똑같이 원을 찍어 보세요. 판의 1칸은 1cm예요.</p></div>
+  <div class="box"><div class="ctl"><span class="lab">중심</span><button class="pill" id="xm" aria-label="중심을 왼쪽으로">◀</button><span class="val" id="xv"></span><button class="pill" id="xp" aria-label="중심을 오른쪽으로">▶</button></div>
+  <div class="ctl"><span class="lab">반지름</span><button class="pill" id="rm" aria-label="반지름 줄이기">−</button><span class="val" id="rv"></span><button class="pill" id="rp" aria-label="반지름 늘이기">+</button></div></div>
+  <div class="box stack"><button class="btn primary" id="stamp">원 찍기</button><button class="btn sm" id="again">다시 하기</button><button class="btn sm" id="nextP" hidden>다음 무늬 →</button></div>
+  <div class="box"><p id="msg" aria-live="polite">노란 원을 움직여 점선 원에 맞춰 보세요.</p></div>`,'원 무늬 따라 그리기 판');
+ const $=s=>stage.querySelector(s),msg=$('#msg');
+ const pos=v=>v===0?'가운데':v<0?`왼쪽 ${-v}칸`:`오른쪽 ${v}칸`;
+ function draw(){
+  const P=PATS[pi];let s=grid();
+  P.cs.forEach((c,i)=>{s+=hit.has(i)?ring(C+c[0]*U,C,c[1]*U,5):ring(C+c[0]*U,C,c[1]*U,3,K.ch,'10 8')});
+  P.cs.forEach(c=>{s+=dot(C+c[0]*U,C,4)});
+  wrong.forEach(c=>{s+=ring(C+c[0]*U,C,c[1]*U,7,K.peach)});
+  s+=ring(C+x*U,C,r*U,5,K.dz)+`<circle cx="${C+x*U}" cy="${C}" r="8" fill="${K.dz}" stroke="${K.ch}" stroke-width="3"/>`;
+  sv.innerHTML=s;
+  $('#pname').textContent=`무늬 ${pi+1}: ${P.name}`;$('#xv').textContent=pos(x);$('#rv').textContent=`${r}cm`;
+ }
+ $('#xm').onclick=()=>{x=Math.max(-4,x-1);draw()};$('#xp').onclick=()=>{x=Math.min(4,x+1);draw()};
+ $('#rm').onclick=()=>{r=Math.max(1,r-1);draw()};$('#rp').onclick=()=>{r=Math.min(4,r+1);draw()};
+ $('#stamp').onclick=()=>{
+  const cs=PATS[pi].cs;
+  if(cs.some((c,i)=>hit.has(i)&&c[0]===x&&c[1]===r)){msg.textContent='그 원은 벌써 찍었어요. 다른 점선 원을 찾아봐요.';return}
+  const k=cs.findIndex((c,i)=>!hit.has(i)&&c[0]===x&&c[1]===r);
+  if(k>=0){hit.add(k);
+   if(hit.size===cs.length){
+    msg.innerHTML=`<b>무늬 완성!</b> 중심의 자리와 반지름을 알면 똑같은 원을 그릴 수 있어요.${pi<PATS.length-1?' 다음 무늬도 해 볼까요?':' 두 무늬를 모두 완성했어요!'}`;
+    $('#nextP').hidden=pi>=PATS.length-1;
+    if(!once){once=true;done()}
+   }else msg.textContent=`딱 맞아요! (${hit.size} / ${cs.length})`;
+  }else{wrong.push([x,r]);
+   const left=cs.filter((c,i)=>!hit.has(i));
+   msg.textContent=left.some(c=>c[0]===x)?'중심은 맞아요! 반지름을 바꿔 볼까요?':left.some(c=>c[1]===r)?'크기는 맞아요! 중심을 옮겨 볼까요?':'점선 원의 중심(검은 점)과 크기를 살펴봐요.'}
+  draw()};
+ $('#again').onclick=()=>{hit=new Set();wrong=[];msg.textContent='처음부터 다시 찍어 보세요.';draw()};
+ $('#nextP').onclick=()=>{pi++;hit=new Set();wrong=[];x=0;r=1;$('#nextP').hidden=true;msg.textContent='노란 원을 움직여 점선 원에 맞춰 보세요.';draw()};
+ draw();
+};
+
+/* ---------- 문제 그림 ---------- */
+const F=inner=>`<svg viewBox="0 0 240 240" aria-hidden="true">${inner}</svg>`;
+const fC=(R=90)=>`<circle cx="120" cy="120" r="${R}" fill="#fff" stroke="${K.ch}" stroke-width="4"/>`+dot(120,120,5);
+const fL=(x1,y1,x2,y2,hl,dash)=>(hl?seg({x:x1,y:y1},{x:x2,y:y2},14,K.dz):'')+seg({x:x1,y:y1},{x:x2,y:y2},4,K.ch,dash?'8 7':'');
+const fT=(x,y,t,s=20)=>label(x,y,t,s);
+const FIG={
+ radius:t=>hl=>F(fC()+fL(120,120,210,120,hl)+fT(165,100,t)),
+ two:hl=>F(fC()+fL(120,120,210,120,hl)+fT(165,100,'4cm')+fL(120,120,56.4,56.4,hl,true)+fT(70,100,'?')),
+ center:hl=>F(fC()+(hl?`<circle cx="120" cy="120" r="14" fill="${K.dz}" stroke="${K.ch}" stroke-width="3"/>`:'')+dot(120,120,5)+fT(120,148,'침을 꽂은 곳',17)),
+ grow:hl=>F(`<circle cx="120" cy="120" r="50" fill="none" stroke="${K.ch}" stroke-width="4"/><circle cx="120" cy="120" r="95" fill="none" stroke="${K.ch}" stroke-width="4" stroke-dasharray="8 7"/>`+dot(120,120,5)+fL(120,120,170,120,false)+fL(120,120,120,25,hl,true)+fT(150,100,'작은 원',17)+fT(150,34,'큰 원?',17)),
+ many:hl=>{let s=fC();for(let k=0;k<(hl?16:5);k++){const p=pt(90,k*(hl?22.5:72)-90,120,120);s+=fL(120,120,p.x,p.y,false)}return F(s)},
+ dia:(t1,t2,mid)=>hl=>F(fC()+fL(30,120,210,120,hl)+fT(75,100,t1)+fT(165,100,hl?t1:t2)+fT(120,150,mid)),
+ chords:hl=>F(fC()+fL(35.1,90,204.9,90,false)+fL(170,45.2,170,194.8,false)+fL(56.4,183.6,183.6,56.4,hl)),
+ three:hl=>F([48,120,192].map(x=>`<circle cx="${x}" cy="120" r="36" fill="#fff" stroke="${K.ch}" stroke-width="4"/>`+dot(x,120,5)).join('')+fL(48,120,84,120,hl)+fL(84,120,120,120,hl)+fT(120,62,'반지름 2cm',18)+fT(84,152,'?')),
+ target:hl=>F([90,60,30].map(R=>`<circle cx="120" cy="120" r="${R}" fill="none" stroke="${K.ch}" stroke-width="4"/>`).join('')+dot(120,120,5)+(hl?fL(120,120,150,120,true)+fL(120,120,120,60,true)+fL(120,120,30,120,true):'')),
+ target3:hl=>F([90,60,30].map(R=>`<circle cx="120" cy="120" r="${R}" fill="none" stroke="${K.ch}" stroke-width="4"/>`).join('')+dot(120,120,5)+fT(120,104,'1cm',15)+fT(120,74,'2cm',15)+fT(120,44,'3cm',15)+(hl?fL(30,120,210,120,true):''))
+};
+
+/* ---------- 문제 (3개 + 왜 그럴까? 1개) ---------- */
+const QZ={
+ compass:[
+  {t:'num',q:'컴퍼스를 3cm만큼 벌려서 원을 그렸어요. 이 원의 반지름은 몇 cm일까요?',a:3,fig:FIG.radius('?'),hint:'컴퍼스 침에서 연필 끝까지의 길이가 반지름이에요.',exp:'컴퍼스를 벌린 만큼이 반지름이에요.'},
+  {t:'ch',q:'더 큰 원을 그리려면 어떻게 할까요?',c:['컴퍼스를 더 벌린다','컴퍼스를 더 좁힌다','컴퍼스를 더 빨리 돌린다'],a:0,fig:FIG.grow,hint:'아까 + 단추를 눌렀을 때 원이 어떻게 됐나요?',exp:'컴퍼스를 더 벌리면 반지름이 길어져서 원이 커져요.'},
+  {t:'ch',q:'컴퍼스 침을 꽂은 곳은 원의 무엇일까요?',c:['원의 중심','원의 지름','원의 반지름'],a:0,fig:FIG.center,hint:'원의 한가운데에 있는 점을 무엇이라고 할까요?',exp:'침을 꽂은 곳이 원의 중심이에요.'},
+  {t:'ch',q:'컴퍼스로 그리면 왜 동그란 원이 될까요?',c:['연필 끝이 침에서 언제나 같은 거리에 있어서','손을 빨리 돌려서','종이가 둥글어서'],a:0,hint:'돌리는 동안 컴퍼스를 벌린 크기가 바뀌었나요?',exp:'중심에서 같은 거리에 있는 점들을 모두 이으면 원이 돼요.'}],
+ radius:[
+  {t:'num',q:'반지름이 4cm인 원이에요. 이 원의 다른 반지름은 몇 cm일까요?',a:4,fig:FIG.two,hint:'아까 그은 반지름들의 길이를 떠올려 보세요.',exp:'한 원에서 반지름은 모두 같아요.'},
+  {t:'ch',q:'한 원에 반지름을 몇 개 그을 수 있을까요?',c:['셀 수 없이 많이','1개','2개'],a:0,fig:FIG.many,hint:'원 위의 점은 몇 개나 있을까요? 점마다 반지름을 그을 수 있어요.',exp:'원 위의 점은 셀 수 없이 많아서, 반지름도 셀 수 없이 많이 그을 수 있어요.'},
+  {t:'ch',q:'원의 중심과 원 위의 한 점을 이은 선분을 무엇이라고 할까요?',c:['반지름','지름','중심'],a:0,fig:FIG.radius(''),hint:'중심에서 원까지 이은 선이에요. 활동 이름을 떠올려 보세요.',exp:'원의 중심과 원 위의 한 점을 이은 선분이 반지름이에요.'},
+  {t:'ch',q:'한 원에서 반지름의 길이가 모두 같은 까닭은 무엇일까요?',c:['원 위의 모든 점이 중심에서 같은 거리에 있어서','자로 재서 맞추었기 때문에','반지름이 하나뿐이어서'],a:0,hint:'컴퍼스로 원을 그릴 때를 떠올려 보세요.',exp:'원은 중심에서 같은 거리에 있는 점들로 이루어져 있어서, 반지름이 모두 같아요.'}],
+ diam:[
+  {t:'num',q:'반지름이 5cm인 원의 지름은 몇 cm일까요?',a:10,fig:FIG.dia('5cm','','지름 ?'),hint:'지름은 반지름 2개를 이어 놓은 길이예요.',exp:'5cm × 2 = 10cm. 지름은 반지름의 2배예요.'},
+  {t:'num',q:'지름이 8cm인 원의 반지름은 몇 cm일까요?',a:4,fig:FIG.dia('?','','지름 8cm'),hint:'지름을 중심에서 똑같이 둘로 나누면 반지름이에요.',exp:'8cm를 똑같이 둘로 나누면 4cm. 반지름은 지름의 반이에요.'},
+  {t:'ch',q:'원 안에 그을 수 있는 가장 긴 선분은 무엇일까요?',c:['지름','반지름','중심을 지나지 않는 선분'],a:0,fig:FIG.chords,hint:'세 선 중 원의 중심을 지나는 선을 찾아보세요.',exp:'원의 중심을 지나는 지름이 가장 길어요.'},
+  {t:'ch',q:'지름이 반지름의 2배인 까닭은 무엇일까요?',c:['지름은 중심을 지나서 반지름 2개를 이은 것이라서','지름이 더 굵은 선이라서','원이 2개 있어서'],a:0,hint:'지름을 원의 중심에서 둘로 나누어 보세요.',exp:'지름은 중심을 사이에 두고 반지름 2개가 이어진 선분이에요.'}],
+ pattern:[
+  {t:'num',q:'반지름이 2cm인 원 3개가 나란히 맞닿아 있어요. 이웃한 두 원의 중심 사이는 몇 cm일까요?',a:4,fig:FIG.three,hint:'중심에서 맞닿은 곳까지가 반지름이에요. 반지름 2개를 이으면?',exp:'2cm + 2cm = 4cm. 반지름 2개만큼 떨어져 있어요.'},
+  {t:'ch',q:'중심이 같고 크기가 다른 원을 그리려면 무엇을 바꿔야 할까요?',c:['반지름(컴퍼스를 벌린 정도)','중심의 자리','연필 색'],a:0,fig:FIG.target,hint:'과녁 무늬를 만들 때 어떤 단추를 눌렀나요?',exp:'중심은 그대로 두고 반지름만 바꾸면 크기가 다른 원이 돼요.'},
+  {t:'num',q:'반지름이 1cm, 2cm, 3cm인 원이 있어요. 가장 큰 원의 지름은 몇 cm일까요?',a:6,fig:FIG.target3,hint:'가장 큰 원의 반지름은 3cm예요. 지름은 반지름의 몇 배일까요?',exp:'3cm × 2 = 6cm예요.'},
+  {t:'ch',q:'원 무늬를 똑같이 따라 그리려면 무엇을 알아야 할까요?',c:['원의 중심의 자리와 반지름','원의 색깔','원을 그린 시간'],a:0,hint:'무늬를 찍을 때 어떤 두 가지를 맞췄나요?',exp:'중심의 자리와 반지름이 원의 자리와 크기를 정해요.'}]
+};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function runQuiz(stage,ai,setStep){
+ const A=ACTS[ai],Q=QZ[A.id];let qi=0,first=0;
+ function show(){
+  const q=Q[qi],why=qi===3;let tries=0,val='',lock=false;
+  setStep(why?2:1);
+  stage.innerHTML=`<div class="box quiz">${why?'<p class="eyebrow">왜 그럴까?</p>':`<div class="prog">${[0,1,2].map(k=>`<i class="${k<qi?'done':k===qi?'cur':''}"></i>`).join('')}<span>문제 ${qi+1} / 3</span></div>`}
+   <p class="q">${q.q}</p><div class="fig" id="fig">${q.fig?q.fig(false):''}</div><div id="ans"></div><div class="fb" id="fb" aria-live="polite"></div></div>`;
+  window.scrollTo({top:stage.getBoundingClientRect().top+window.scrollY-120});
+  const ans=stage.querySelector('#ans'),fb=stage.querySelector('#fb'),fig=stage.querySelector('#fig');
+  const ansText=q.t==='num'?`${q.a}cm`:`‘${q.c[q.a]}’`;
+  function next(){const b=fb.querySelector('#nx');b.onclick=()=>{qi++;qi<Q.length?show():result()};b.focus()}
+  function judge(ok,btn){
+   if(lock)return;
+   if(ok){lock=true;if(tries===0&&!why)first++;if(btn)btn.classList.add('ok');
+    fb.innerHTML=`<b>맞았어요!</b>${q.exp}<br><button class="btn primary" id="nx">${qi<3?'다음':'별 받기'} →</button>`;next();return}
+   tries++;
+   if(btn){btn.classList.add('no');btn.disabled=true}
+   if(tries===1){fb.innerHTML=`<b>힌트</b>${q.hint}`;if(q.fig)fig.innerHTML=q.fig(true);val='';paint()}
+   else{lock=true;fb.innerHTML=`<b>정답은 ${ansText}예요.</b>${q.exp}<br><button class="btn primary" id="nx">${qi<3?'다음':'별 받기'} →</button>`;if(q.fig)fig.innerHTML=q.fig(true);next()}
+  }
+  function paint(){const d=ans.querySelector('.disp');if(d)d.innerHTML=`${val||'&nbsp;'}<small>cm</small>`}
+  if(q.t==='ch'){
+   ans.innerHTML=`<div class="choices">${shuffle(q.c.map((t,k)=>({t,k}))).map(o=>`<button class="choice" data-k="${o.k}">${o.t}</button>`).join('')}</div>`;
+   ans.querySelectorAll('.choice').forEach(b=>b.onclick=()=>judge(+b.dataset.k===q.a,b));
+  }else{
+   ans.innerHTML=`<div class="disp" aria-live="polite"></div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}</button>`).join('')}<button class="del" data-n="del">지우기</button><button data-n="0">0</button><button class="go" data-n="ok">확인</button></div>`;
+   paint();
+   ans.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{
+    if(lock)return;const n=b.dataset.n;
+    if(n==='del')val=val.slice(0,-1);
+    else if(n==='ok'){if(val!=='')judge(+val===q.a);return}
+    else if(val.length<2)val=(val==='0'?'':val)+n;
+    paint()});
+  }
+ }
+ function result(){
+  const s=Math.max(1,first);STARS[A.id]=Math.max(STARS[A.id]||0,s);save();
+  setStep(3);
+  const t=app.querySelector('.total span:last-child');if(t)t.textContent=`모은 별 ${total()} / 12`;
+  stage.innerHTML=`<div class="box result"><h3 style="font-size:34px">${A.name} 끝!</h3>${starRow(s)}
+   <p>처음에 바로 맞힌 문제: ${first} / 3</p><p class="tip">찾은 규칙: ${A.rule}</p>
+   <div class="row">${ai<ACTS.length-1?`<button class="btn primary" id="nxA">다음 활동: ${ACTS[ai+1].name}</button>`:''}<button class="btn" id="hm">활동 고르기</button></div></div>`;
+  const n=stage.querySelector('#nxA');if(n)n.onclick=()=>openAct(ai+1);
+  stage.querySelector('#hm').onclick=home;
+ }
+ show();
+}
+
+home();
+</script>
+</body>
+</html>

@@ -44,6 +44,7 @@
 |---|---|
 | `index.html` | 첫 화면(홈): 콘텐츠로 가는 카드 모음 |
 | `suriryeok.html` | 관계로 보는 수학 — 3학년 수리력 놀이터 |
+| `won.html` | 원의 비밀을 찾아라 — 2학기 '원' 단원 활동 |
 | `hello.html` | 우리 반 인사 페이지 |
 | `CLAUDE.md` | 이 규칙 파일 |
 | `.claude/agents/git-uploader.md` | 커밋하고 GitHub에 올리는 에이전트(되돌리기도 함) |
